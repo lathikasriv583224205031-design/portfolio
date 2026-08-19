@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lathika Sri V — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D12;
+    --surface:#12161E;
+    --surface-2:#171C26;
+    --border:#232A36;
+    --text:#EDEFF3;
+    --muted:#8993A6;
+    --accent:#2FE0B0;
+    --accent-dim:#1B5E4E;
+    --amber:#F5B94D;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:#0A0D12;}
+
+  /* background grid texture */
+  .grid-bg{
+    position:fixed;inset:0;z-index:-2;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,13,18,0.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+  .nav-links{display:flex;gap:32px;font-size:0.88rem;color:var(--muted);}
+  .nav-links a{transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  .nav-cta{
+    font-size:0.82rem;font-weight:500;padding:9px 18px;border-radius:999px;
+    background:var(--accent);color:#0A0D12;
+  }
+  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed;top:68px;left:0;right:0;
+      background:var(--bg);border-bottom:1px solid var(--border);
+      flex-direction:column;padding:20px 32px;gap:18px;
+      transform:translateY(-120%);transition:transform .3s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-cta{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{padding:96px 0 60px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);
+    border:1px solid var(--accent-dim);background:rgba(47,224,176,0.06);
+    padding:6px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .hero h1{font-size:3.1rem;font-weight:700;line-height:1.08;margin-bottom:18px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lead{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:30px;}
+  .stack-line{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--muted);
+    margin-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 6px;
+  }
+  .stack-line b{color:var(--text);font-weight:500;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 24px;border-radius:10px;font-size:0.92rem;font-weight:500;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s, background .2s;
+  }
+  .btn-primary{background:var(--accent);color:#0A0D12;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  .hero-photo{position:relative;}
+  .photo-card{
+    position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid var(--border);background:var(--surface);
+    aspect-ratio:3/4;
+  }
+  .photo-card img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+  .photo-tag{
+    position:absolute;bottom:16px;left:16px;right:16px;
+    background:rgba(10,13,18,0.75);backdrop-filter:blur(8px);
+    border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+    font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--accent);
+    display:flex;justify-content:space-between;
+  }
+  .photo-tag span:last-child{color:var(--muted);}
+
+  /* signature: learning journey sparkline */
+  .journey{padding:8px 0 88px;position:relative;}
+  .journey-label{
+    font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px;
+  }
+  .journey-svg{width:100%;display:block;}
+  .journey-points text{fill:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;}
+  .journey-points text.active{fill:var(--accent);}
+
+  section{padding:88px 0;border-top:1px solid var(--border);}
+  .section-head{margin-bottom:44px;max-width:640px;}
+  .section-num{
+    font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.8rem;
+    margin-bottom:10px;display:block;
+  }
+  h2.section-title{font-size:2rem;margin-bottom:12px;}
+  .section-sub{color:var(--muted);font-size:0.98rem;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--muted);margin-bottom:16px;}
+  .about-grid p b{color:var(--text);font-weight:600;}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+  .stat-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;
+  }
+  .stat-card .num{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;color:var(--accent);}
+  .stat-card .label{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+
+  /* WHAT I DO */
+  .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--accent-dim);transform:translateY(-4px);}
+  .service-card .icon{
+    width:38px;height:38px;border-radius:9px;background:rgba(47,224,176,0.1);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--accent);
+  }
+  .service-card h3{font-size:1.05rem;margin-bottom:8px;font-weight:600;}
+  .service-card p{color:var(--muted);font-size:0.88rem;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .skill-group h3{font-size:0.86rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-weight:500;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{
+    font-size:0.8rem;padding:7px 13px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+  }
+
+  /* INTERNSHIP */
+  .internship-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:36px;display:grid;grid-template-columns:0.9fr 1.4fr;gap:40px;
+  }
+  .internship-card h3{font-size:1.25rem;margin-bottom:6px;}
+  .internship-card .role{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:0.85rem;margin-bottom:20px;display:block;}
+  .learn-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+  .learn-list li{color:var(--muted);font-size:0.88rem;padding-left:18px;position:relative;}
+  .learn-list li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .project-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px;position:relative;overflow:hidden;
+  }
+  .project-card .pnum{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted);
+    display:block;margin-bottom:14px;
+  }
+  .project-card h3{font-size:1.15rem;margin-bottom:10px;}
+  .project-card .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+  .project-card .tools span{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--accent);
+    background:rgba(47,224,176,0.08);padding:4px 9px;border-radius:6px;
+  }
+  .project-card ul{list-style:none;margin-bottom:16px;}
+  .project-card ul li{color:var(--muted);font-size:0.85rem;padding-left:16px;position:relative;margin-bottom:6px;}
+  .project-card ul li::before{content:"•";color:var(--accent);position:absolute;left:0;}
+  .project-card .outcome{
+    border-top:1px solid var(--border);padding-top:14px;color:var(--muted);
+    font-size:0.84rem;font-style:italic;
+  }
+
+  /* CERTS */
+  .cert-list{display:flex;flex-direction:column;gap:0;}
+  .cert-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 6px;border-bottom:1px solid var(--border);
+  }
+  .cert-row:first-child{border-top:1px solid var(--border);}
+  .cert-row .name{font-size:1.02rem;font-weight:500;}
+  .cert-row .index{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.8rem;margin-right:18px;}
+  .cert-row-left{display:flex;align-items:center;}
+  .cert-check{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:0.78rem;}
+
+  /* SOFT SKILLS */
+  .soft-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .soft-pill{
+    font-size:0.88rem;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);
+    transition:border-color .2s, color .2s;
+  }
+  .soft-pill:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .contact-grid h2{font-size:2.1rem;margin-bottom:16px;}
+  .contact-grid p.lead{color:var(--muted);margin-bottom:28px;max-width:440px;}
+  .contact-links{display:flex;flex-direction:column;gap:14px;}
+  .contact-link{
+    display:flex;align-items:center;gap:12px;padding:14px 16px;
+    border:1px solid var(--border);border-radius:10px;font-size:0.92rem;
+    transition:border-color .2s, background .2s;
+  }
+  .contact-link:hover{border-color:var(--accent);background:rgba(47,224,176,0.04);}
+  .contact-link .k{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.75rem;min-width:64px;}
+
+  form{display:flex;flex-direction:column;gap:14px;}
+  label{font-size:0.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:-6px;}
+  input,textarea{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:13px 15px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.92rem;
+    resize:none;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  form button{
+    margin-top:6px;padding:14px;border-radius:10px;background:var(--accent);
+    color:#0A0D12;font-weight:600;font-size:0.92rem;border:none;cursor:pointer;
+    transition:transform .15s;
+  }
+  form button:hover{transform:translateY(-2px);}
+  .form-note{font-size:0.76rem;color:var(--muted);margin-top:-4px;}
+
+  footer{border-top:1px solid var(--border);padding:32px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .tag{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.8rem;}
+  footer .closing{color:var(--accent);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:900px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-photo{order:-1;max-width:280px;margin:0 auto;}
+    .cards-grid, .skills-grid, .projects-grid{grid-template-columns:1fr;}
+    .internship-card{grid-template-columns:1fr;padding:26px;}
+    .learn-list{grid-template-columns:1fr;}
+    .hero h1{font-size:2.2rem;}
+    section{padding:64px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none;opacity:1;transform:none;}
+    .eyebrow .pulse{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Lathika Sri V</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#work">What I Do</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Contact Me</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>Open to Data Analyst roles</div>
+      <h1>Turning raw data<br>into <span>meaningful insight.</span></h1>
+      <p class="lead">B.Tech Information Technology student passionate about transforming raw data into meaningful insights and building data-driven solutions.</p>
+      <div class="stack-line"><b>Python</b> · <b>SQL</b> · <b>Excel</b> · <b>Power BI</b> · <b>Data Visualization</b></div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-card">
+        <img src="lathika.jpeg" alt="Lathika Sri V">
+        <div class="photo-tag"><span>lathika_sri_v</span><span>data_analyst.py</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="journey wrap">
+  <div class="journey-label">// My Learning Journey — trending upward, one skill at a time</div>
+  <svg class="journey-svg reveal" viewBox="0 0 1076 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="10,120 143,105 276,95 409,72 542,58 675,40 808,26 941,10"
+      stroke="#2FE0B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <g class="journey-points" font-size="11">
+      <circle cx="10" cy="120" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="10" y="138">Python</text>
+      <circle cx="143" cy="105" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="130" y="138">SQL</text>
+      <circle cx="276" cy="95" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="255" y="138">Excel</text>
+      <circle cx="409" cy="72" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="365" y="138">Data Cleaning</text>
+      <circle cx="542" cy="58" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="520" y="138">EDA</text>
+      <circle cx="675" cy="40" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="640" y="138">Power BI</text>
+      <circle cx="808" cy="26" r="4" fill="#0A0D12" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="775" y="138">Statistics</text>
+      <circle cx="941" cy="10" r="5" fill="#2FE0B0" stroke="#2FE0B0" stroke-width="2"/>
+      <text x="900" y="138" class="active">Machine Learning</text>
+    </g>
+  </svg>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="section-num">01 — About</span>
+      <h2 class="section-title">Hi, I'm Lathika Sri V.</h2>
+      <p>A B.Tech <b>Information Technology</b> student at <b>NPR College of Engineering and Technology</b>, with a strong interest in Data Analytics, Data Science, and Business Intelligence.</p>
+      <p>I enjoy exploring datasets, identifying patterns, and presenting information through dashboards and visualizations. My journey started with programming and gradually grew into a focus on data analytics — working with <b>Python, SQL, Excel, Power BI, Pandas, NumPy, and Matplotlib</b> for cleaning, analysis, visualization, and reporting.</p>
+      <p>I completed a <b>Data Analytics Internship at Dot Com Infoway, Madurai</b>, gaining hands-on exposure to real-world data and professional workflows. My goal is to start as a <b>Data Analyst</b> and grow into a <b>Data Scientist</b>, using data to support better decisions.</p>
+    </div>
+    <div class="reveal">
+      <div class="stat-row">
+        <div class="stat-card"><div class="num">8.9<span class="mono" style="font-size:1rem;color:var(--muted);">/10</span></div><div class="label">Current CGPA</div></div>
+        <div class="stat-card"><div class="num">2024–28</div><div class="label">B.Tech IT, NPR College</div></div>
+        <div class="stat-card"><div class="num">2</div><div class="label">Data Analysis Projects</div></div>
+        <div class="stat-card"><div class="num">5</div><div class="label">Certifications</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">02 — What I Do</span>
+      <h2 class="section-title">From raw rows to real decisions</h2>
+      <p class="section-sub">Six ways I turn messy datasets into something a business can act on.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="service-card reveal"><div class="icon">📊</div><h3>Data Analysis</h3><p>Identifying trends, patterns, relationships, and useful business insights within datasets.</p></div>
+      <div class="service-card reveal"><div class="icon">🧹</div><h3>Data Cleaning</h3><p>Handling missing values, duplicates, inconsistent data, and formatting issues before analysis.</p></div>
+      <div class="service-card reveal"><div class="icon">📈</div><h3>Data Visualization</h3><p>Creating meaningful charts and visual reports using Python and Power BI to communicate insights clearly.</p></div>
+      <div class="service-card reveal"><div class="icon">📋</div><h3>Dashboard Development</h3><p>Designing interactive dashboards with KPIs and visualizations that make information easier to understand.</p></div>
+      <div class="service-card reveal"><div class="icon">🗄️</div><h3>SQL & Database Analysis</h3><p>Using SQL and MySQL to retrieve, filter, aggregate, and analyze structured data.</p></div>
+      <div class="service-card reveal"><div class="icon">📑</div><h3>Excel Analytics</h3><p>Using Excel for data analysis, reporting, formulas, Pivot Tables, and dashboard-oriented tasks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">03 — Skills</span>
+      <h2 class="section-title">Technical toolkit</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>Programming</h3>
+        <div class="pill-row"><span class="pill">Python</span><span class="pill">SQL</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Data Analytics</h3>
+        <div class="pill-row">
+          <span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Matplotlib</span>
+          <span class="pill">EDA</span><span class="pill">Data Cleaning</span><span class="pill">Data Preprocessing</span>
+          <span class="pill">Basic Statistics</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Business Intelligence</h3>
+        <div class="pill-row">
+          <span class="pill">Power BI</span><span class="pill">KPI Reporting</span>
+          <span class="pill">Dashboard Development</span><span class="pill">Data Visualization</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Microsoft Excel</h3>
+        <div class="pill-row">
+          <span class="pill">Advanced Excel</span><span class="pill">Data Analysis</span>
+          <span class="pill">Pivot Tables</span><span class="pill">Reporting</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Database</h3>
+        <div class="pill-row"><span class="pill">MySQL</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Tools</h3>
+        <div class="pill-row">
+          <span class="pill">VS Code</span><span class="pill">Jupyter Notebook</span>
+          <span class="pill">Git</span><span class="pill">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="internship">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">04 — Internship</span>
+      <h2 class="section-title">Bridging classroom and industry</h2>
+    </div>
+    <div class="internship-card reveal">
+      <div>
+        <h3>Dot Com Infoway, Madurai</h3>
+        <span class="role">Data Analytics Intern</span>
+        <p style="color:var(--muted);font-size:0.9rem;">Gained practical exposure to the process of working with data in a professional environment — bridging classroom learning and real-world analytics.</p>
+      </div>
+      <ul class="learn-list">
+        <li>Data cleaning and preprocessing</li>
+        <li>Data analysis</li>
+        <li>Data visualization</li>
+        <li>Working with real datasets</li>
+        <li>Generating meaningful insights</li>
+        <li>Real-world analytics workflows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">05 — Projects</span>
+      <h2 class="section-title">Selected work</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <span class="pnum">01</span>
+        <h3>Employee Data Analysis Dashboard</h3>
+        <div class="tools"><span>Excel</span><span>Power BI</span></div>
+        <ul>
+          <li>Cleaned and transformed employee datasets</li>
+          <li>Created interactive Power BI dashboards</li>
+          <li>Developed department-wise KPIs</li>
+          <li>Presented insights through visual reports</li>
+        </ul>
+        <div class="outcome">Converts raw employee data into easy-to-understand visual insights for better decision-making.</div>
+      </div>
+      <div class="project-card reveal">
+        <span class="pnum">02</span>
+        <h3>Crop Production Data Analysis</h3>
+        <div class="tools"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+        <ul>
+          <li>Performed data cleaning and preprocessing</li>
+          <li>Explored crop production data</li>
+          <li>Analyzed crop yield trends and patterns</li>
+          <li>Created charts and analytical insights</li>
+        </ul>
+        <div class="outcome">Shows how Python-based analysis can uncover trends and communicate insights through visualization.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">06 — Certifications</span>
+      <h2 class="section-title">Credentials</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-row"><div class="cert-row-left"><span class="index mono">01</span><span class="name">Data Analytics Internship</span></div><span class="cert-check">✓ verified</span></div>
+      <div class="cert-row"><div class="cert-row-left"><span class="index mono">02</span><span class="name">Microsoft Excel</span></div><span class="cert-check">✓ verified</span></div>
+      <div class="cert-row"><div class="cert-row-left"><span class="index mono">03</span><span class="name">SQL for Data Analytics</span></div><span class="cert-check">✓ verified</span></div>
+      <div class="cert-row"><div class="cert-row-left"><span class="index mono">04</span><span class="name">Power BI</span></div><span class="cert-check">✓ verified</span></div>
+      <div class="cert-row"><div class="cert-row-left"><span class="index mono">05</span><span class="name">Python for Data Analysis</span></div><span class="cert-check">✓ verified</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="soft-skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">07 — Soft Skills</span>
+      <h2 class="section-title">Beyond the toolkit</h2>
+    </div>
+    <div class="soft-row reveal">
+      <span class="soft-pill">Analytical Thinking</span>
+      <span class="soft-pill">Problem Solving</span>
+      <span class="soft-pill">Communication</span>
+      <span class="soft-pill">Teamwork</span>
+      <span class="soft-pill">Time Management</span>
+      <span class="soft-pill">Attention to Detail</span>
+      <span class="soft-pill">Continuous Learning</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="section-num">08 — Contact</span>
+      <h2>Let's turn data into impact.</h2>
+      <p class="lead">Open to connecting with professionals, recruiters, mentors, and fellow learners interested in Data Analytics, Data Science, Business Intelligence, and Technology.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:lathika12sri@gmail.com"><span class="k mono">EMAIL</span> lathika12sri@gmail.com</a>
+        <a class="contact-link" href="https://linkedin.com/in/lathika-sri-velusamy-443a97362" target="_blank" rel="noopener"><span class="k mono">LINKEDIN</span> lathika-sri-velusamy</a>
+        <a class="contact-link" href="https://github.com/lathikasriv583224205031-design" target="_blank" rel="noopener"><span class="k mono">GITHUB</span> lathikasriv583224205031-design</a>
+      </div>
+    </div>
+    <form class="reveal" onsubmit="return handleSubmit(event)">
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="Your name" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Let's talk about..." required></textarea>
+      <button type="submit">Send Message</button>
+      <p class="form-note" id="formNote">This opens your email client with the message pre-filled.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="tag mono">© 2026 Lathika Sri V — Data Analyst</span>
+    <span class="closing">Let's turn data into insights and insights into impact.</span>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // contact form -> mailto
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent('Portfolio contact from ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:lathika12sri@gmail.com?subject=' + subject + '&body=' + body;
+    return false;
+  }
+</script>
+
+</body>
+</html>
